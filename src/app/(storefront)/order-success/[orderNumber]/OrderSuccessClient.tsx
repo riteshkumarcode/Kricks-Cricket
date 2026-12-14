@@ -35,6 +35,15 @@ export function OrderSuccessClient({
       : 0;
 
   const renderThumbnail = (item: OrderRecord["items"][0]) => {
+    const p = item.productId ? getProductById(item.productId) : null;
+    const imgSrc = p?.image || p?.images?.[0];
+    if (imgSrc) {
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={imgSrc} alt={item.name} className="cart-thumb-photo" />
+      );
+    }
+
     if (item.isCustom && item.configuration) {
       const batConfig = item.configuration as any;
       return (
@@ -54,8 +63,7 @@ export function OrderSuccessClient({
       );
     }
 
-    const p = item.productId ? getProductById(item.productId) : null;
-    const isAcc = p?.cat === "acc";
+    const isAcc = p?.cat === "acc" || p?.cat === "pads" || p?.cat === "gloves";
 
     if (isAcc) {
       return (
@@ -112,15 +120,13 @@ export function OrderSuccessClient({
             >
               📄 View Tax Invoice
             </button>
-            <a
-              href={`https://wa.me/919811000000?text=${encodeURIComponent(`Hi Kricks, I placed order ${order.orderNumber}. Could I get WhatsApp dispatch updates?`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contact"
               className="btn"
               style={{ minHeight: "44px", fontSize: "17px", padding: "0 20px" }}
             >
-              💬 WhatsApp Updates
-            </a>
+              Need Help? Contact Us
+            </Link>
           </div>
         </div>
 

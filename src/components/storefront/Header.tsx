@@ -22,15 +22,13 @@ export const Header: React.FC = () => {
   const megaTimerRef = useRef<NodeJS.Timeout | null>(null);
   const lastScrollYRef = useRef(0);
 
-  // Nav links matching static design
+  // Nav links matching real Kricks Cricket product line
   const links = [
     { key: "home", href: "/", label: "Home" },
-    { key: "custom", href: "/custom-bat", label: "Customised Bat" },
-    { key: "leather", href: "/leather-bats", label: "Leather Bats", mega: "leather" },
-    { key: "tennis", href: "/tennis-bats", label: "Tennis Bats", mega: "tennis" },
-    { key: "acc", href: "/accessories", label: "Accessories", mega: "acc" },
-    { key: "contact", href: "/contact", label: "Contact Us" },
+    { key: "pads", href: "/batting-pads", label: "Batting Pads", mega: "pads" },
+    { key: "gloves", href: "/batting-gloves", label: "Batting Gloves", mega: "gloves" },
     { key: "bulk", href: "/bulk-enquiry", label: "Bulk Enquiry" },
+    { key: "contact", href: "/contact", label: "Contact Us" },
   ];
 
   // Smart sticky header scroll behavior
@@ -112,7 +110,7 @@ export const Header: React.FC = () => {
       >
         {/* Top Announcement Bar */}
         <div className="annc">
-          Free name engraving on every custom bat · <b>Shipping worldwide</b>
+          Titanium &amp; Player Edition Cricket Gear · <b>Tracked Shipping Worldwide</b>
         </div>
 
         {/* Main Header Bar */}

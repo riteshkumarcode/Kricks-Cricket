@@ -1,315 +1,270 @@
 [
   {
-    "id": "pro-edition",
-    "slug": "pro-edition",
-    "cat": "leather",
-    "name": "Pro Edition",
-    "subTitle": "Grade 1 English willow",
-    "price": 2499900,
-    "compareAtPrice": 2799900,
-    "was": 2799900,
-    "badge": "Bestseller",
-    "grade": 1,
-    "grains": "10–12",
-    "grainsCount": 11,
-    "weight": "2lb 8oz – 2lb 11oz",
-    "edge": "40 mm",
-    "profile": "Mid-low middle, full spine",
-    "blurb": "Our top cut. Straight, tight grains, big edges and a middle that sits where most of your drives are struck. Pressed by hand and finished with a light linseed coat.",
-    "bladeColor": "#E8CE95",
-    "gripColor": "#C3262C",
-    "stickerColor": "#0A0A0A",
-    "stickerInkColor": "#F0E3C3",
-    "gradeLabel": "ENGLISH WILLOW",
-    "drawingType": "bat"
-  },
-  {
-    "id": "players",
-    "slug": "players",
-    "cat": "leather",
-    "name": "Players",
-    "subTitle": "Grade 1 English willow",
-    "price": 1699900,
-    "grade": 1,
-    "grains": "8–10",
-    "grainsCount": 9,
-    "weight": "2lb 8oz – 2lb 10oz",
-    "edge": "38 mm",
-    "profile": "Mid middle, high spine",
-    "blurb": "Match-grade willow with a slightly wider grain. Picks up lighter than it weighs, which suits front-foot players.",
-    "bladeColor": "#E3C78E",
-    "gripColor": "#0A0A0A",
-    "stickerColor": "#C3262C",
-    "stickerInkColor": "#F0E3C3",
-    "gradeLabel": "ENGLISH WILLOW",
-    "drawingType": "bat"
-  },
-  {
-    "id": "club",
-    "slug": "club",
-    "cat": "leather",
-    "name": "Club",
-    "subTitle": "Grade 2 English willow",
-    "price": 1099900,
-    "grade": 2,
-    "grains": "7–9",
-    "grainsCount": 8,
-    "weight": "2lb 9oz – 2lb 11oz",
-    "edge": "36 mm",
-    "profile": "Mid middle, rounded spine",
-    "blurb": "Grade 2 willow with a few cosmetic marks and the same press and shaping as our top bats. The weekend-league favourite.",
-    "bladeColor": "#DEBE82",
-    "gripColor": "#3A3A3A",
-    "stickerColor": "#F3EEE3",
-    "stickerInkColor": "#0A0A0A",
-    "gradeLabel": "ENGLISH WILLOW · G2",
-    "drawingType": "bat"
-  },
-  {
-    "id": "academy",
-    "slug": "academy",
-    "cat": "leather",
-    "name": "Academy",
-    "subTitle": "Grade 3 English willow",
-    "price": 749900,
-    "badge": "New",
-    "grade": 3,
-    "grains": "6–8",
-    "grainsCount": 7,
-    "weight": "2lb 9oz – 2lb 12oz",
-    "edge": "34 mm",
-    "profile": "Mid middle, flat face",
-    "blurb": "Honest English willow for players moving up from tennis-ball cricket to the hard ball. Knocking-in recommended.",
-    "bladeColor": "#D9B97C",
-    "gripColor": "#F3EEE3",
-    "stickerColor": "#0A0A0A",
-    "stickerInkColor": "#F0E3C3",
-    "gradeLabel": "ENGLISH WILLOW · G3",
-    "drawingType": "bat"
-  },
-  {
-    "id": "junior-harrow",
-    "slug": "junior-harrow",
-    "cat": "leather",
-    "name": "Junior Harrow",
-    "subTitle": "Grade 2 English willow",
-    "price": 599900,
-    "grade": 2,
-    "grains": "6–8",
-    "grainsCount": 7,
-    "weight": "2lb 3oz – 2lb 5oz",
-    "edge": "32 mm",
-    "profile": "Light pick-up, Harrow size",
-    "blurb": "Sized for players between 5'6\" and 5'8\". Shorter blade and handle, same willow as our Club bat.",
-    "bladeColor": "#E3C78E",
-    "gripColor": "#C3262C",
-    "stickerColor": "#3A3A3A",
-    "stickerInkColor": "#F0E3C3",
-    "gradeLabel": "ENGLISH WILLOW",
-    "drawingType": "bat"
-  },
-  {
-    "id": "kashmir-match",
-    "slug": "kashmir-match",
-    "cat": "leather",
-    "name": "Kashmir Match",
-    "subTitle": "Kashmir willow",
-    "price": 349900,
-    "grade": 4,
-    "grains": "5–7",
-    "grainsCount": 6,
-    "weight": "2lb 10oz – 2lb 13oz",
-    "edge": "32 mm",
-    "profile": "Mid middle",
-    "blurb": "Kashmir willow pressed for the leather ball. Heavier and harder than English willow, and very hard-wearing for net sessions.",
-    "bladeColor": "#EAD6A8",
-    "gripColor": "#0A0A0A",
-    "stickerColor": "#C3262C",
-    "stickerInkColor": "#F0E3C3",
-    "gradeLabel": "KASHMIR WILLOW",
-    "drawingType": "bat"
-  },
-  {
-    "id": "street",
-    "slug": "street",
-    "cat": "tennis",
-    "name": "Street",
-    "subTitle": "Kashmir willow tennis bat",
-    "price": 249900,
-    "compareAtPrice": 299900,
-    "was": 299900,
-    "badge": "Bestseller",
-    "grains": "5–7",
-    "grainsCount": 6,
-    "weight": "950 – 1050 g",
-    "edge": "28 mm",
-    "profile": "Thin handle, scooped back",
-    "blurb": "Light, whippy and built for the tennis ball. A thin handle and scooped back so you can swing hard in gully and box cricket.",
-    "bladeColor": "#EED9AB",
-    "gripColor": "#F3EEE3",
-    "stickerColor": "#C8501A",
-    "stickerInkColor": "#F0E3C3",
-    "gradeLabel": "KASHMIR WILLOW",
-    "drawingType": "bat"
-  },
-  {
-    "id": "tape-ball",
-    "slug": "tape-ball",
-    "cat": "tennis",
-    "name": "Tape Ball Special",
-    "subTitle": "Kashmir willow",
-    "price": 189900,
-    "grains": "4–6",
-    "grainsCount": 5,
-    "weight": "900 – 1000 g",
-    "edge": "26 mm",
-    "profile": "Low middle, flat face",
-    "blurb": "A low middle and a flat face for the skidding tape ball. Light enough to swing through the line all evening.",
-    "bladeColor": "#EBD3A0",
-    "gripColor": "#C3262C",
-    "stickerColor": "#0A0A0A",
-    "stickerInkColor": "#F0E3C3",
-    "gradeLabel": "KASHMIR WILLOW",
-    "drawingType": "bat"
-  },
-  {
-    "id": "box-lite",
-    "slug": "box-lite",
-    "cat": "tennis",
-    "name": "Box Cricket Lite",
-    "subTitle": "Popular willow",
-    "price": 149900,
-    "badge": "New",
-    "grains": "—",
-    "grainsCount": 5,
-    "weight": "850 – 950 g",
-    "edge": "24 mm",
-    "profile": "Very light pick-up",
-    "blurb": "Our lightest bat, for indoor box cricket and younger players. Popular willow with a full cane handle.",
-    "bladeColor": "#F0E0BC",
-    "gripColor": "#3A3A3A",
-    "stickerColor": "#C3262C",
-    "stickerInkColor": "#F0E3C3",
-    "gradeLabel": "POPULAR WILLOW",
-    "drawingType": "bat"
-  },
-  {
-    "id": "full-cane",
-    "slug": "full-cane",
-    "cat": "tennis",
-    "name": "Full Cane Tennis",
-    "subTitle": "Kashmir willow",
-    "price": 329900,
-    "grains": "6–8",
-    "grainsCount": 7,
-    "weight": "1000 – 1100 g",
-    "edge": "30 mm",
-    "profile": "Mid middle, cane handle",
-    "blurb": "Twelve-piece cane handle for a softer feel off the bat. Our heaviest tennis bat, for players who like a bit of weight behind the shot.",
-    "bladeColor": "#E5CB94",
-    "gripColor": "#0A0A0A",
-    "stickerColor": "#F3EEE3",
-    "stickerInkColor": "#0A0A0A",
-    "gradeLabel": "KASHMIR WILLOW",
-    "drawingType": "bat"
-  },
-  {
-    "id": "gloves",
-    "slug": "gloves",
-    "cat": "acc",
-    "kind": "gloves",
-    "drawingType": "gloves",
-    "name": "Batting Gloves",
-    "subTitle": "Sausage-finger, men's and youth",
-    "price": 229900,
-    "badge": "Bestseller",
-    "blurb": "Split-finger sausage rolls with a sheep-leather palm. Right- and left-handed.",
-    "color1": "#F3EEE3",
-    "color2": "#C3262C"
-  },
-  {
-    "id": "pads",
-    "slug": "pads",
-    "cat": "acc",
+    "id": "titanium-batting-pads",
+    "slug": "titanium-batting-pads",
+    "cat": "pads",
     "kind": "pads",
     "drawingType": "pads",
-    "name": "Batting Pads",
-    "subTitle": "Lightweight, three-strap",
-    "price": 349900,
-    "blurb": "Cane-reinforced bolsters with a moulded knee roll and three straps.",
-    "color1": "#F3EEE3",
-    "color2": "#0A0A0A"
+    "name": "Titanium Batting Pads",
+    "subTitle": "Black & Metallic Gold · 7-Bar Traditional Cane",
+    "price": 549900,
+    "compareAtPrice": 649900,
+    "was": 649900,
+    "badge": "Bestseller",
+    "weight": "Lightweight (~1.55 kg pair)",
+    "profile": "7-bar traditional cane & multi-density foam",
+    "blurb": "Matte black PU match leg guards finished with three metallic gold side-wing panels, vertical Titanium knee-roll detailing, and an embossed gold crowned lion-K emblem. Built with 7-bar cane-reinforced bolsters, three-strip knee roll, and breathable black mesh backing.",
+    "image": "/img/products/titanium-pads/01-hero-front.jpg",
+    "images": [
+      "/img/products/titanium-pads/01-hero-front.jpg",
+      "/img/products/titanium-pads/02-pair-view.jpg",
+      "/img/products/titanium-pads/03-back-straps.jpg",
+      "/img/products/titanium-pads/04-upper-detail.jpg",
+      "/img/products/titanium-pads/05-macro-craft.jpg"
+    ],
+    "imageLabels": [
+      "Front",
+      "Full Pair",
+      "Back & Straps",
+      "Knee Roll",
+      "Emblem Detail"
+    ],
+    "color1": "#111111",
+    "color2": "#D4AF37",
+    "specs": [
+      [
+        "Series",
+        "Kricks Titanium Edition"
+      ],
+      [
+        "Colourway",
+        "Matte Black & Metallic Gold"
+      ],
+      [
+        "Front Construction",
+        "7-bar traditional cane-reinforced high-density PU"
+      ],
+      [
+        "Knee Protection",
+        "3-strip articulated knee roll with fibre-shield cup"
+      ],
+      [
+        "Side Wing",
+        "3-panel metallic gold contoured outer wing"
+      ],
+      [
+        "Straps",
+        "3 heavy-duty padded Velcro straps with gold KRICKS tab"
+      ],
+      [
+        "Inner Lining",
+        "Breathable mesh bolster with gold KRICKS CRICKET top-hat print"
+      ],
+      [
+        "Fit Options",
+        "Men's & Youth · Right-handed & Left-handed"
+      ]
+    ]
   },
   {
-    "id": "helmet",
-    "slug": "helmet",
-    "cat": "acc",
-    "kind": "helmet",
-    "drawingType": "helmet",
-    "name": "Batting Helmet",
-    "subTitle": "Steel grille",
-    "price": 399900,
-    "blurb": "Adjustable fit with a steel grille and removable sweatband.",
-    "color1": "#F3EEE3",
-    "color2": "#C8501A"
-  },
-  {
-    "id": "kitbag",
-    "slug": "kitbag",
-    "cat": "acc",
-    "kind": "kitbag",
-    "drawingType": "kitbag",
-    "name": "Wheelie Kit Bag",
-    "subTitle": "Holds four bats",
+    "id": "player-edition-batting-pads",
+    "slug": "player-edition-batting-pads",
+    "cat": "pads",
+    "kind": "pads",
+    "drawingType": "pads",
+    "name": "Player Edition Batting Pads",
+    "subTitle": "White & Metallic Gold · Match Leg Guards",
     "price": 499900,
+    "compareAtPrice": 579900,
+    "was": 579900,
+    "badge": "Player Edition",
+    "weight": "Ultra-light (~1.48 kg pair)",
+    "profile": "7-bar contoured cane & layered dual-density foam",
+    "blurb": "Crisp white PU match batting pads accented with three metallic gold wing panels, vertical Player Edition knee-roll branding, and white-and-gold striped elastic straps. Engineered for fast running between the wickets with full test-level shin and knee protection.",
+    "image": "/img/products/player-edition-pads/01-hero-front.jpg",
+    "images": [
+      "/img/products/player-edition-pads/01-hero-front.jpg",
+      "/img/products/player-edition-pads/02-pair-view.jpg",
+      "/img/products/player-edition-pads/03-back-straps.jpg",
+      "/img/products/player-edition-pads/04-tophat-detail.jpg",
+      "/img/products/player-edition-pads/05-macro-craft.jpg"
+    ],
+    "imageLabels": [
+      "Front",
+      "Full Pair",
+      "Straps",
+      "Top Hat",
+      "Instep Badge"
+    ],
+    "color1": "#FFFFFF",
+    "color2": "#D4AF37",
+    "specs": [
+      [
+        "Series",
+        "Kricks Player Edition"
+      ],
+      [
+        "Colourway",
+        "Classic White & Metallic Gold"
+      ],
+      [
+        "Front Construction",
+        "7-bar lightweight cane & dual-density impact foam"
+      ],
+      [
+        "Knee Protection",
+        "3-strip ergonomic knee roll with cushioned inner cup"
+      ],
+      [
+        "Side Wing",
+        "Metallic gold 3-stripe outer wing protection"
+      ],
+      [
+        "Straps",
+        "White & metallic gold striped elastic Velcro straps"
+      ],
+      [
+        "Branding",
+        "Embossed gold crowned lion-K KRICKS CRICKET instep badge"
+      ],
+      [
+        "Fit Options",
+        "Men's & Youth · Right-handed & Left-handed"
+      ]
+    ]
+  },
+  {
+    "id": "game-changer-batting-gloves",
+    "slug": "game-changer-batting-gloves",
+    "cat": "gloves",
+    "kind": "gloves",
+    "drawingType": "gloves",
+    "name": "Game Changer Batting Gloves",
+    "subTitle": "White, Crimson & Gold · Soft Fill Split-Finger",
+    "price": 279900,
+    "compareAtPrice": 329900,
+    "was": 329900,
+    "badge": "Bestseller",
+    "weight": "Featherweight pair",
+    "profile": "Split-finger multi-flex with Soft Fill side bar",
+    "blurb": "Multi-flex split-finger batting gloves pairing crisp white leather with deep crimson micro-textured breathable mesh on the leading middle fingers. Features a two-piece articulated thumb, reinforced Soft Fill side-bar shield, gold crowned lion-K crest, and white-and-gold striped toweling wristbands.",
+    "image": "/img/products/game-changer-gloves/01-hero-pair.jpg",
+    "images": [
+      "/img/products/game-changer-gloves/01-hero-pair.jpg",
+      "/img/products/game-changer-gloves/02-flatlay-top.jpg",
+      "/img/products/game-changer-gloves/03-sidebar-detail.jpg",
+      "/img/products/game-changer-gloves/04-backhand-macro.jpg",
+      "/img/products/game-changer-gloves/05-editorial-kit.jpg"
+    ],
+    "imageLabels": [
+      "Hero Pair",
+      "Top Flat-Lay",
+      "Side Bar",
+      "Backhand Detail",
+      "Match Kit"
+    ],
+    "color1": "#FFFFFF",
+    "color2": "#8B1E24",
+    "specs": [
+      [
+        "Series",
+        "Kricks Game Changer"
+      ],
+      [
+        "Colourway",
+        "White, Deep Crimson & Metallic Gold"
+      ],
+      [
+        "Finger Design",
+        "Articulated split-finger rolls with textured crimson mesh"
+      ],
+      [
+        "Side Protection",
+        "Reinforced Soft Fill side-bar shield"
+      ],
+      [
+        "Thumb",
+        "2-piece articulated crimson & white split thumb"
+      ],
+      [
+        "Wristband",
+        "White & metallic gold striped cotton toweling with Velcro tab"
+      ],
+      [
+        "Ventilation",
+        "Gold-piped breathable airflow mesh gussets"
+      ],
+      [
+        "Fit Options",
+        "Men's & Youth · Right-handed & Left-handed"
+      ]
+    ]
+  },
+  {
+    "id": "titanium-batting-gloves",
+    "slug": "titanium-batting-gloves",
+    "cat": "gloves",
+    "kind": "gloves",
+    "drawingType": "gloves",
+    "name": "Titanium Batting Gloves",
+    "subTitle": "Black & Metallic Gold · Premium Leather Air Flow",
+    "price": 319900,
+    "compareAtPrice": 369900,
+    "was": 369900,
     "badge": "New",
-    "blurb": "Separate bat sleeve for four bats, a shoe pocket and sturdy wheels for the walk to the ground.",
-    "color1": "#F3EEE3",
-    "color2": "#C3262C"
-  },
-  {
-    "id": "leather-balls",
-    "slug": "leather-balls",
-    "cat": "acc",
-    "kind": "balls",
-    "drawingType": "balls",
-    "name": "Club Leather Balls",
-    "subTitle": "Pack of 6 · 156 g",
-    "price": 299900,
-    "blurb": "Four-piece, hand-stitched alum-tanned leather balls. Five red and one white."
-  },
-  {
-    "id": "tennis-balls",
-    "slug": "tennis-balls",
-    "cat": "acc",
-    "kind": "tballs",
-    "drawingType": "tballs",
-    "name": "Heavy Tennis Balls",
-    "subTitle": "Pack of 6",
-    "price": 89900,
-    "blurb": "Hard felt tennis balls that hold their bounce for tape-ball and box cricket."
-  },
-  {
-    "id": "grips",
-    "slug": "grips",
-    "cat": "acc",
-    "kind": "grips",
-    "drawingType": "grips",
-    "name": "Bat Grips",
-    "subTitle": "Pack of 3",
-    "price": 59900,
-    "blurb": "Ribbed rubber grips in red, white and green. Fits any standard handle."
-  },
-  {
-    "id": "toe-guard",
-    "slug": "toe-guard",
-    "cat": "acc",
-    "kind": "toeguard",
-    "drawingType": "toeguard",
-    "name": "Toe Guard",
-    "subTitle": "Fits any adult bat",
-    "price": 29900,
-    "blurb": "Rubber toe guard that stops the toe from soaking up moisture and splitting.",
-    "color2": "#C3262C"
+    "weight": "Featherweight pair",
+    "profile": "Premium Leather · Air Flow · Soft Fill side bar",
+    "blurb": "Stealth matte black split-finger batting gloves trimmed with metallic gold finger-split piping and gold fingertip armour. Engineered with Premium Leather flex panels, Air Flow ventilation gussets, Soft Fill side-bar protection, and silver-accented KRICKS CRICKET wrist straps.",
+    "image": "/img/products/titanium-gloves/01-hero-pair.jpg",
+    "images": [
+      "/img/products/titanium-gloves/01-hero-pair.jpg",
+      "/img/products/titanium-gloves/02-flatlay-top.jpg",
+      "/img/products/titanium-gloves/03-sidebar-detail.jpg",
+      "/img/products/titanium-gloves/04-macro-cuff.jpg",
+      "/img/products/titanium-gloves/05-macro-fingers.jpg"
+    ],
+    "imageLabels": [
+      "Hero Pair",
+      "Top Flat-Lay",
+      "Air Flow Bar",
+      "Titanium Cuff",
+      "Gold Piping"
+    ],
+    "color1": "#111111",
+    "color2": "#D4AF37",
+    "specs": [
+      [
+        "Series",
+        "Kricks Titanium Edition"
+      ],
+      [
+        "Colourway",
+        "Matte Black & Metallic Gold"
+      ],
+      [
+        "Material",
+        "Premium Leather finger rolls with metallic gold piping"
+      ],
+      [
+        "Side Protection",
+        "Soft Fill side bar with reinforced impact insert"
+      ],
+      [
+        "Ventilation",
+        "Air Flow breathable mesh gussets"
+      ],
+      [
+        "Wristband",
+        "Black cotton toweling with silver/white KRICKS CRICKET Velcro badge"
+      ],
+      [
+        "Cuff Detail",
+        "Embossed TITANIUM back-of-hand cuff branding"
+      ],
+      [
+        "Fit Options",
+        "Men's & Youth · Right-handed & Left-handed"
+      ]
+    ]
   }
 ]

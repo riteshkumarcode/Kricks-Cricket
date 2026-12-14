@@ -2,9 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { PRODUCTS, getProductById } from "@/lib/catalog";
-import { generateBatSvg } from "@/lib/svg-bat";
-import { generateItemSvg } from "@/lib/svg-items";
+import { getProductById } from "@/lib/catalog";
 import { useStore } from "@/context/StoreContext";
 
 export interface HeroSlideData {
@@ -25,46 +23,48 @@ export interface HeroSlideData {
 
 const SLIDES: HeroSlideData[] = [
   {
-    kick: "Leather bats",
-    hl: ["Built for", "the big hit."],
-    sub: "Grade 1 English willow, pressed and shaped by hand. Big edges, a low middle and a pick-up lighter than it weighs.",
-    cta: "Shop leather bats",
-    href: "/leather-bats",
-    label: "Leather bats",
-    card: { p: "pro-edition", k: "Bestseller" },
-    img: "/img/shot.jpg",
+    kick: "Titanium Series",
+    hl: ["Black & gold", "match armour."],
+    sub: "7-bar cane-reinforced matte black PU batting pads with metallic gold wing panels and embossed crowned lion-K crest.",
+    cta: "Shop Titanium Pads",
+    href: "/product/titanium-batting-pads",
+    label: "Titanium Pads",
+    card: { p: "titanium-batting-pads", k: "Bestseller" },
+    img: "/img/site/hero-1-titanium.jpg",
+    imgPos: "50% 45%",
+  },
+  {
+    kick: "Player Edition",
+    hl: ["Classic white.", "Gold standard."],
+    sub: "Ultra-lightweight white & metallic gold match leg guards engineered for fast running between the wickets.",
+    cta: "Shop Player Edition",
+    href: "/product/player-edition-batting-pads",
+    label: "Player Edition",
+    card: { p: "player-edition-batting-pads", k: "Match Grade" },
+    img: "/img/site/hero-2-player-edition.jpg",
     imgPos: "50% 40%",
   },
   {
-    kick: "Customised bat",
-    hl: ["Your name", "on the willow."],
-    sub: "Pick the willow, the grip and the sticker colours. We engrave your name and number down the blade.",
-    cta: "Design your bat",
-    href: "/custom-bat",
-    label: "Customised bat",
-    card: { custom: true, k: "Made to order" },
-    img: "/img/whites.jpg",
-    imgPos: "50% 30%",
+    kick: "Game Changer",
+    hl: ["Soft Fill.", "Total control."],
+    sub: "Split-finger white & crimson mesh batting gloves with 2-piece articulated thumb and gold toweling wristbands.",
+    cta: "Shop Game Changer",
+    href: "/product/game-changer-batting-gloves",
+    label: "Game Changer",
+    card: { p: "game-changer-batting-gloves", k: "Bestseller" },
+    img: "/img/site/hero-3-gloves.jpg",
+    imgPos: "65% 45%",
   },
   {
-    kick: "Tennis bats",
-    hl: ["Play under", "the lights."],
-    sub: "Light Kashmir willow bats for box cricket, night leagues and the taped ball.",
-    cta: "Shop tennis bats",
-    href: "/tennis-bats",
-    label: "Tennis bats",
-    card: { p: "street", k: "Night-league pick" },
-    img: "/img/redsky.jpg",
-  },
-  {
-    kick: "Clubs & academies",
-    hl: ["Kit out", "your club."],
-    sub: "Bats in your club colours with your crest on the sticker, plus kit for the whole squad.",
-    cta: "Start a bulk enquiry",
-    href: "/bulk-enquiry",
-    label: "Club & bulk",
-    card: { p: "kitbag", k: "Squad kit" },
-    img: "/img/stadium.jpg",
+    kick: "Titanium Gloves",
+    hl: ["Air Flow.", "Stealth grip."],
+    sub: "Premium leather black & metallic gold batting gloves with Air Flow ventilation and Soft Fill side-bar protection.",
+    cta: "Shop Titanium Gloves",
+    href: "/product/titanium-batting-gloves",
+    label: "Titanium Gloves",
+    card: { p: "titanium-batting-gloves", k: "New Drop" },
+    img: "/img/site/hero-4-titanium-gloves.jpg",
+    imgPos: "50% 50%",
   },
 ];
 
@@ -76,7 +76,9 @@ export interface HeroSliderProps {
 
 export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
   const { formatPrice } = useStore();
-  const [slides, setSlides] = useState<HeroSlideData[]>(initialSlides || SLIDES);
+  const [slides, setSlides] = useState<HeroSlideData[]>(
+    initialSlides && initialSlides.length > 0 ? initialSlides : SLIDES
+  );
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -92,43 +94,40 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
       .catch(() => {});
   }, []);
 
-  const timerRef = useRef<number | null>(null);
   const startTimeRef = useRef<number>(Date.now());
   const touchStartXRef = useRef<number | null>(null);
 
   const currentSlide = slides[activeIdx] || slides[0] || SLIDES[0];
 
-  const goToSlide = useCallback((newIdx: number) => {
-    setActiveIdx((newIdx + slides.length) % slides.length);
-    setProgress(0);
-    startTimeRef.current = Date.now();
-  }, [slides.length]);
+  const goToSlide = useCallback(
+    (newIdx: number) => {
+      setActiveIdx((newIdx + slides.length) % slides.length);
+      setProgress(0);
+      startTimeRef.current = Date.now();
+    },
+    [slides.length]
+  );
 
   const handleNext = useCallback(() => goToSlide(activeIdx + 1), [activeIdx, goToSlide]);
   const handlePrev = useCallback(() => goToSlide(activeIdx - 1), [activeIdx, goToSlide]);
 
-  // Autoplay loop with progress tracking
   useEffect(() => {
     let animId: number;
-
     const tick = () => {
       if (!isPaused) {
         const elapsed = Date.now() - startTimeRef.current;
         const currentProgress = Math.min(1, elapsed / DURATION);
         setProgress(currentProgress);
-
         if (currentProgress >= 1) {
           handleNext();
         }
       }
       animId = requestAnimationFrame(tick);
     };
-
     animId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animId);
   }, [isPaused, handleNext]);
 
-  // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") handleNext();
@@ -138,7 +137,6 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleNext, handlePrev]);
 
-  // Touch swipe detection
   const handlePointerDown = (e: React.PointerEvent) => {
     touchStartXRef.current = e.clientX;
   };
@@ -153,57 +151,19 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
     }
   };
 
-  // Render floating product card
   const renderCard = (slide: HeroSlideData) => {
-    const { card } = slide;
-    if (card.custom) {
-      const batSvg = generateBatSvg({
-        blade: "#E8CE95",
-        grip: "#111111",
-        sticker: "#C8501A",
-        stickerInk: "#FFFFFF",
-        name: "Arjun",
-        num: "07",
-        grains: 10,
-        label: "Customised bat",
-      });
-
-      return (
-        <Link href="/custom-bat" className="pcard">
-          <span className="th" dangerouslySetInnerHTML={{ __html: batSvg }} />
-          <span>
-            <small>{card.k}</small>
-            <b>Customised bat</b>
-            <span className="price">From {formatPrice(499900)}</span>
-            <span className="go">Design yours →</span>
-          </span>
-        </Link>
-      );
-    }
-
-    const p = getProductById(card.p || "pro-edition");
+    const p = getProductById(slide.card.p || "titanium-batting-pads");
     if (!p) return null;
-
-    const isAcc = p.cat === "acc";
-    const artSvg = isAcc
-      ? generateItemSvg(p.drawingType || "kitbag", p.color1 || "#F3EEE3", p.color2 || "#C3262C")
-      : generateBatSvg({
-          blade: p.bladeColor || "#E8CE95",
-          grip: p.gripColor || "#C3262C",
-          sticker: p.stickerColor || "#0A0A0A",
-          stickerInk: p.stickerInkColor || "#F0E3C3",
-          grains: p.grainsCount || 11,
-          label: `${p.name} cricket bat`,
-        });
+    const imgSrc = p.image || p.images?.[0] || "/img/products/titanium-pads/01-hero-front.jpg";
 
     return (
       <Link href={`/product/${p.slug}`} className="pcard">
-        <span
-          className={`th ${isAcc ? "acc" : ""}`}
-          dangerouslySetInnerHTML={{ __html: artSvg }}
-        />
+        <span className="th th-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={imgSrc} alt={p.name} />
+        </span>
         <span>
-          <small>{card.k}</small>
+          <small>{slide.card.k}</small>
           <b>{p.name}</b>
           <span className="price">{formatPrice(p.price)}</span>
           <span className="go">View product →</span>
@@ -227,9 +187,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
       >
-        <h1 className="sr">Krickscricket: cricket bats made by hand</h1>
+        <h1 className="sr">Kricks Cricket: Match-grade batting pads and batting gloves</h1>
 
-        {/* Background Slides */}
         {slides.map((slide, idx) => (
           <div
             key={slide.label || idx}
@@ -244,10 +203,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
           </div>
         ))}
 
-        {/* Dark Scrim Gradients */}
         <div className="scrim" aria-hidden="true" />
 
-        {/* Hero Copy */}
         <div className="hcopy" aria-live="polite">
           <span className="kick">{currentSlide.kick}</span>
           <p className="hl">
@@ -259,16 +216,14 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
             <Link className="btn white" href={currentSlide.href}>
               <span>{currentSlide.cta}</span> <span className="ar">→</span>
             </Link>
-            <Link className="btn ghost" href="/custom-bat">
-              Build a custom bat
+            <Link className="btn ghost" href="/bulk-enquiry">
+              Club &amp; team orders
             </Link>
           </div>
         </div>
 
-        {/* Floating Product Card */}
         {renderCard(currentSlide)}
 
-        {/* Bottom Carousel Controls */}
         <div className="hctrl">
           <span className="cnt">
             <b>0{activeIdx + 1}</b> / 0{slides.length}
@@ -313,4 +268,3 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
     </div>
   );
 };
-

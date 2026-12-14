@@ -25,6 +25,15 @@ export default function CartPage() {
   const grandTotal = subtotal + shippingFee;
 
   const renderThumbnail = (line: CartLineItem) => {
+    const p = getProductById(line.id);
+    const imgSrc = line.image || p?.image || p?.images?.[0];
+    if (imgSrc) {
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={imgSrc} alt={line.name} className="cart-thumb-photo" />
+      );
+    }
+
     if (line.bat) {
       const batSvg = generateBatSvg({
         blade: line.bat.blade,
@@ -38,8 +47,7 @@ export default function CartPage() {
       return <div dangerouslySetInnerHTML={{ __html: batSvg }} />;
     }
 
-    const p = getProductById(line.id);
-    const isAcc = line.drawingType || p?.cat === "acc";
+    const isAcc = line.drawingType || p?.cat === "acc" || p?.cat === "pads" || p?.cat === "gloves";
 
     if (isAcc) {
       const itemSvg = generateItemSvg(
@@ -66,16 +74,13 @@ export default function CartPage() {
 
       {cart.length === 0 ? (
         <div className="empty" id="lines">
-          <p>Your cart is empty. Start with a bat.</p>
+          <p>Your cart is empty. Explore the Kricks Cricket collection.</p>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <Link className="btn" href="/leather-bats">
-              Leather bats <span className="ar">→</span>
+            <Link className="btn" href="/batting-pads">
+              Batting Pads <span className="ar">→</span>
             </Link>
-            <Link className="btn ink" href="/tennis-bats">
-              Tennis bats
-            </Link>
-            <Link className="btn ink" href="/custom-bat">
-              Build a custom bat
+            <Link className="btn ink" href="/batting-gloves">
+              Batting Gloves
             </Link>
           </div>
         </div>

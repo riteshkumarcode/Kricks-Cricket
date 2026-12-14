@@ -3,8 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { PRODUCTS } from "@/lib/catalog";
-import { generateBatSvg } from "@/lib/svg-bat";
-import { generateItemSvg } from "@/lib/svg-items";
 import { useStore } from "@/context/StoreContext";
 
 export interface MegaCategory {
@@ -15,23 +13,17 @@ export interface MegaCategory {
 }
 
 export const MEGA_CATEGORIES: Record<string, MegaCategory> = {
-  leather: {
-    title: "Leather bats",
-    href: "/leather-bats",
-    img: "/img/ball.jpg",
-    line: "English & Kashmir willow, pressed by hand.",
+  pads: {
+    title: "Batting Pads",
+    href: "/batting-pads",
+    img: "/img/site/cat-pads.jpg",
+    line: "Titanium Black/Gold & Player Edition White/Gold 7-bar leg guards.",
   },
-  tennis: {
-    title: "Tennis bats",
-    href: "/tennis-bats",
-    img: "/img/redsky.jpg",
-    line: "Light bats for tape ball & box cricket.",
-  },
-  acc: {
-    title: "Accessories",
-    href: "/accessories",
-    img: "/img/stumps.jpg",
-    line: "Everything you carry to the crease.",
+  gloves: {
+    title: "Batting Gloves",
+    href: "/batting-gloves",
+    img: "/img/site/cat-gloves.jpg",
+    line: "Game Changer & Titanium split-finger Soft Fill gloves.",
   },
 };
 
@@ -62,7 +54,6 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
         {Object.entries(MEGA_CATEGORIES).map(([k, m]) => {
           const isCategory = k === activeKey;
           const products = PRODUCTS.filter((p) => p.cat === k);
-          const top3 = products.slice(0, 3);
 
           return (
             <div
@@ -88,56 +79,36 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                 </Link>
               </div>
 
-              {/* Middle Column: 3 Visual Product Tiles */}
+              {/* Middle Column: Real Product Photo Tiles */}
               <div className="mp-tiles">
-                {top3.map((p) => {
-                  const isAcc = p.cat === "acc";
-                  return (
-                    <Link
-                      key={p.id}
-                      className="mp-t group"
-                      href={`/product/${p.slug}`}
-                      onClick={onClose}
-                    >
-                      <span className={`pic ${isAcc ? "acc" : ""}`}>
-                        {isAcc ? (
-                          <div
-                            dangerouslySetInnerHTML={{
-                              __html: generateItemSvg(
-                                p.drawingType || "gloves",
-                                p.color1 || "#F3EEE3",
-                                p.color2 || "#C3262C"
-                              ),
-                            }}
-                          />
-                        ) : (
-                          <div
-                            dangerouslySetInnerHTML={{
-                              __html: generateBatSvg({
-                                blade: p.bladeColor || "#E3C78E",
-                                grip: p.gripColor || "#C3262C",
-                                sticker: p.stickerColor || "#0A0A0A",
-                                stickerInk: p.stickerInkColor || "#F0E3C3",
-                                grains: p.grainsCount || 9,
-                                label: `${p.name} cricket bat`,
-                              }),
-                            }}
-                          />
-                        )}
-                      </span>
-                      <b className="group-hover:text-accent transition-colors">
-                        {p.name}
-                      </b>
-                      <span className="price">{formatPrice(p.price)}</span>
-                    </Link>
-                  );
-                })}
+                {products.map((p) => (
+                  <Link
+                    key={p.id}
+                    className="mp-t group"
+                    href={`/product/${p.slug}`}
+                    onClick={onClose}
+                  >
+                    <span className="pic has-photo">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={p.image || p.images?.[0] || ""}
+                        alt={p.name}
+                        loading="lazy"
+                        className="tile-photo"
+                      />
+                    </span>
+                    <b className="group-hover:text-accent transition-colors">
+                      {p.name}
+                    </b>
+                    <span className="price">{formatPrice(p.price)}</span>
+                  </Link>
+                ))}
               </div>
 
               {/* Right Column: Large Promotional Card */}
               <Link className="mp-promo" href={m.href} onClick={onClose}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.img} alt="" loading="lazy" />
+                <img src={m.img} alt={m.title} loading="lazy" />
                 <span>
                   <b>{m.title}</b>
                   <small>{m.line}</small>
@@ -151,4 +122,3 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
     </div>
   );
 };
-

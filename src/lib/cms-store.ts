@@ -83,56 +83,57 @@ const DEFAULT_HERO_SLIDES: (HeroSlideData & { id: string; active: boolean; order
     id: "slide-1",
     order: 1,
     active: true,
-    kick: "Leather bats",
-    hl: ["Built for", "the big hit."],
-    sub: "Grade 1 English willow, pressed and shaped by hand. Big edges, a low middle and a pick-up lighter than it weighs.",
-    cta: "Shop leather bats",
-    href: "/leather-bats",
-    label: "Leather bats",
-    card: { p: "pro-edition", k: "Bestseller" },
-    img: "/img/shot.jpg",
-    imgPos: "50% 40%",
+    kick: "Titanium Series",
+    hl: ["Black & gold", "match armour."],
+    sub: "7-bar cane-reinforced matte black PU batting pads with metallic gold wing panels and embossed crowned lion-K crest.",
+    cta: "Shop Titanium Pads",
+    href: "/product/titanium-batting-pads",
+    label: "Titanium Pads",
+    card: { p: "titanium-batting-pads", k: "Bestseller" },
+    img: "/img/site/hero-1-titanium.jpg",
+    imgPos: "50% 45%",
   },
   {
     id: "slide-2",
     order: 2,
     active: true,
-    kick: "Customised bat",
-    hl: ["Your name", "on the willow."],
-    sub: "Pick the willow, the grip and the sticker colours. We engrave your name and number down the blade.",
-    cta: "Design your bat",
-    href: "/custom-bat",
-    label: "Customised bat",
-    card: { custom: true, k: "Made to order" },
-    img: "/img/whites.jpg",
-    imgPos: "50% 30%",
+    kick: "Player Edition",
+    hl: ["Classic white.", "Gold standard."],
+    sub: "Ultra-lightweight white & metallic gold match leg guards engineered for fast running between the wickets.",
+    cta: "Shop Player Edition",
+    href: "/product/player-edition-batting-pads",
+    label: "Player Edition",
+    card: { p: "player-edition-batting-pads", k: "Match Grade" },
+    img: "/img/site/hero-2-player-edition.jpg",
+    imgPos: "50% 40%",
   },
   {
     id: "slide-3",
     order: 3,
     active: true,
-    kick: "Tennis bats",
-    hl: ["Play under", "the lights."],
-    sub: "Light Kashmir willow bats for box cricket, night leagues and the taped ball.",
-    cta: "Shop tennis bats",
-    href: "/tennis-bats",
-    label: "Tennis bats",
-    card: { p: "street", k: "Night-league pick" },
-    img: "/img/redsky.jpg",
+    kick: "Game Changer",
+    hl: ["Soft Fill.", "Total control."],
+    sub: "Split-finger white & crimson mesh batting gloves with 2-piece articulated thumb and gold toweling wristbands.",
+    cta: "Shop Game Changer",
+    href: "/product/game-changer-batting-gloves",
+    label: "Game Changer",
+    card: { p: "game-changer-batting-gloves", k: "Bestseller" },
+    img: "/img/site/hero-3-gloves.jpg",
+    imgPos: "65% 45%",
   },
   {
     id: "slide-4",
     order: 4,
     active: true,
-    kick: "Clubs & academies",
-    hl: ["Kit out", "the whole XI."],
-    sub: "Tiered pricing for clubs, schools and academies. Custom club stickers, coloured grips and batch knocking-in.",
-    cta: "Request club quote",
-    href: "/bulk-enquiry",
-    label: "Club orders",
-    card: { p: "club-pack", k: "Save up to 30%" },
-    img: "/img/ground.jpg",
-    imgPos: "50% 60%",
+    kick: "Titanium Gloves",
+    hl: ["Air Flow.", "Stealth grip."],
+    sub: "Premium leather black & metallic gold batting gloves with Air Flow ventilation and Soft Fill side-bar protection.",
+    cta: "Shop Titanium Gloves",
+    href: "/product/titanium-batting-gloves",
+    label: "Titanium Gloves",
+    card: { p: "titanium-batting-gloves", k: "New Drop" },
+    img: "/img/site/hero-4-titanium-gloves.jpg",
+    imgPos: "50% 50%",
   },
 ];
 
@@ -463,12 +464,7 @@ export interface CustomerRecord {
   notes?: string;
 }
 
-const DEFAULT_CUSTOMERS: CustomerRecord[] = [
-  { id: "cust-1", name: "Rohan Sharma", email: "rohan@cricket.in", phone: "+91 98765 43210", city: "Mumbai", ordersCount: 3, totalSpent: 6299700, status: "active", joinedDate: "2025-08-12" },
-  { id: "cust-2", name: "Ananya Iyer", email: "ananya.iyer@gmail.com", phone: "+91 98222 11345", city: "Bengaluru", ordersCount: 2, totalSpent: 3399800, status: "active", joinedDate: "2025-09-04" },
-  { id: "cust-3", name: "Vikram Malhotra", email: "vikram@delhicricket.org", phone: "+91 99100 88776", city: "New Delhi", ordersCount: 5, totalSpent: 12499500, status: "active", joinedDate: "2025-05-18" },
-  { id: "cust-4", name: "Liam Thompson", email: "liam.t@surreycricket.co.uk", phone: "+44 7700 900123", city: "London", ordersCount: 1, totalSpent: 2899900, status: "active", joinedDate: "2025-10-21" },
-];
+const DEFAULT_CUSTOMERS: CustomerRecord[] = [];
 
 export function getCustomers(): CustomerRecord[] {
   return readJsonFile("customers.json", DEFAULT_CUSTOMERS);
@@ -766,11 +762,7 @@ export interface NewsletterSubscriber {
   status: "active" | "unsubscribed";
 }
 
-const DEFAULT_SUBSCRIBERS: NewsletterSubscriber[] = [
-  { email: "rohit.fans@gmail.com", subscribedAt: "2026-10-15T08:00:00Z", source: "Footer Form", status: "active" },
-  { email: "virat.18@cricket.org", subscribedAt: "2026-10-20T11:20:00Z", source: "Footer Form", status: "active" },
-  { email: "coach.anand@mumbai.in", subscribedAt: "2026-10-29T17:45:00Z", source: "Bulk Modal", status: "active" },
-];
+const DEFAULT_SUBSCRIBERS: NewsletterSubscriber[] = [];
 
 export function getNewsletterSubscribers(): NewsletterSubscriber[] {
   return readJsonFile("newsletter-subscribers.json", DEFAULT_SUBSCRIBERS);
@@ -986,16 +978,16 @@ export interface StoreSettings {
 }
 
 const DEFAULT_STORE_SETTINGS: StoreSettings = {
-  storeName: "Krickscricket",
-  tagline: "Cricket bats made by hand",
-  contactEmail: "workshop@krickscricket.com",
-  supportPhone: "+91 98765 43210",
-  whatsappNumber: "919876543210",
-  enableWhatsappButton: true,
-  addressLine1: "Plot 42, Okhla Industrial Area Phase III",
-  cityStatePin: "New Delhi, Delhi 110020, India",
+  storeName: "Kricks Cricket",
+  tagline: "Match-grade cricket gear",
+  contactEmail: "",
+  supportPhone: "",
+  whatsappNumber: "",
+  enableWhatsappButton: false,
+  addressLine1: "",
+  cityStatePin: "",
   orderNumberPrefix: "KC-",
-  businessHours: "Mon – Sat: 9:30 AM – 6:30 PM IST",
+  businessHours: "Mon – Sat",
 };
 
 export function getStoreSettings(): StoreSettings {

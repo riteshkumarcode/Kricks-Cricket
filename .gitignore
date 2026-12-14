@@ -31,3 +31,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# raw local camera uploads (optimized web assets live in public/img/)
+/product images/
+/logo/
+
+

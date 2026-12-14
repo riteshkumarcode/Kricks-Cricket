@@ -3,79 +3,80 @@
     "id": "slide-1",
     "order": 1,
     "active": true,
-    "kick": "Leather bats",
+    "kick": "Titanium Series",
     "hl": [
-      "Built for",
-      "the big hit."
+      "Black & gold",
+      "match armour."
     ],
-    "sub": "Grade 1 English willow, pressed and shaped by hand. Big edges, a low middle and a pick-up lighter than it weighs.",
-    "cta": "Shop leather bats",
-    "href": "/leather-bats",
-    "label": "Leather bats",
+    "sub": "7-bar cane-reinforced matte black PU batting pads with metallic gold wing panels and embossed crowned lion-K crest.",
+    "cta": "Shop Titanium Pads",
+    "href": "/product/titanium-batting-pads",
+    "label": "Titanium Pads",
     "card": {
-      "p": "pro-edition",
+      "p": "titanium-batting-pads",
       "k": "Bestseller"
     },
-    "img": "/img/shot.jpg",
-    "imgPos": "50% 40%"
+    "img": "/img/site/hero-1-titanium.jpg",
+    "imgPos": "50% 45%"
   },
   {
     "id": "slide-2",
     "order": 2,
     "active": true,
-    "kick": "Customised bat",
+    "kick": "Player Edition",
     "hl": [
-      "Your name",
-      "on the willow."
+      "Classic white.",
+      "Gold standard."
     ],
-    "sub": "Pick the willow, the grip and the sticker colours. We engrave your name and number down the blade.",
-    "cta": "Design your bat",
-    "href": "/custom-bat",
-    "label": "Customised bat",
+    "sub": "Ultra-lightweight white & metallic gold match leg guards engineered for fast running between the wickets.",
+    "cta": "Shop Player Edition",
+    "href": "/product/player-edition-batting-pads",
+    "label": "Player Edition",
     "card": {
-      "custom": true,
-      "k": "Made to order"
+      "p": "player-edition-batting-pads",
+      "k": "Match Grade"
     },
-    "img": "/img/whites.jpg",
-    "imgPos": "50% 30%"
+    "img": "/img/site/hero-2-player-edition.jpg",
+    "imgPos": "50% 40%"
   },
   {
     "id": "slide-3",
     "order": 3,
     "active": true,
-    "kick": "Tennis bats",
+    "kick": "Game Changer",
     "hl": [
-      "Play under",
-      "the lights."
+      "Soft Fill.",
+      "Total control."
     ],
-    "sub": "Light Kashmir willow bats for box cricket, night leagues and the taped ball.",
-    "cta": "Shop tennis bats",
-    "href": "/tennis-bats",
-    "label": "Tennis bats",
+    "sub": "Split-finger white & crimson mesh batting gloves with 2-piece articulated thumb and gold toweling wristbands.",
+    "cta": "Shop Game Changer",
+    "href": "/product/game-changer-batting-gloves",
+    "label": "Game Changer",
     "card": {
-      "p": "street",
-      "k": "Night-league pick"
+      "p": "game-changer-batting-gloves",
+      "k": "Bestseller"
     },
-    "img": "/img/redsky.jpg"
+    "img": "/img/site/hero-3-gloves.jpg",
+    "imgPos": "65% 45%"
   },
   {
     "id": "slide-4",
     "order": 4,
     "active": true,
-    "kick": "Clubs & academies",
+    "kick": "Titanium Gloves",
     "hl": [
-      "Kit out",
-      "the whole XI."
+      "Air Flow.",
+      "Stealth grip."
     ],
-    "sub": "Tiered pricing for clubs, schools and academies. Custom club stickers, coloured grips and batch knocking-in.",
-    "cta": "Request club quote",
-    "href": "/bulk-enquiry",
-    "label": "Club orders",
+    "sub": "Premium leather black & metallic gold batting gloves with Air Flow ventilation and Soft Fill side-bar protection.",
+    "cta": "Shop Titanium Gloves",
+    "href": "/product/titanium-batting-gloves",
+    "label": "Titanium Gloves",
     "card": {
-      "p": "club-pack",
-      "k": "Save up to 30%"
+      "p": "titanium-batting-gloves",
+      "k": "New Drop"
     },
-    "img": "/img/ground.jpg",
-    "imgPos": "50% 60%"
+    "img": "/img/site/hero-4-titanium-gloves.jpg",
+    "imgPos": "50% 50%"
   }
 ]

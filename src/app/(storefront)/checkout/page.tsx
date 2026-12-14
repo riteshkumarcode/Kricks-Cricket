@@ -211,6 +211,15 @@ export default function CheckoutPage() {
   };
 
   const renderThumbnail = (line: CartLineItem) => {
+    const p = getProductById(line.id);
+    const imgSrc = line.image || p?.image || p?.images?.[0];
+    if (imgSrc) {
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={imgSrc} alt={line.name} className="cart-thumb-photo" />
+      );
+    }
+
     if (line.bat) {
       return (
         <div
@@ -229,8 +238,7 @@ export default function CheckoutPage() {
       );
     }
 
-    const p = getProductById(line.id);
-    const isAcc = line.drawingType || p?.cat === "acc";
+    const isAcc = line.drawingType || p?.cat === "acc" || p?.cat === "pads" || p?.cat === "gloves";
 
     if (isAcc) {
       return (
@@ -266,10 +274,10 @@ export default function CheckoutPage() {
       <section className="frame ct" style={{ minHeight: "50vh", paddingBlock: "80px" }}>
         <div>
           <h1>Checkout</h1>
-          <p className="mt-4 text-xl">Your cart is empty. Pick a bat before checkout.</p>
+          <p className="mt-4 text-xl">Your cart is empty. Pick your gear before checkout.</p>
           <div className="mt-8 flex gap-4">
-            <Link className="btn" href="/leather-bats">
-              Shop bats <span className="ar">→</span>
+            <Link className="btn" href="/batting-pads">
+              Shop gear <span className="ar">→</span>
             </Link>
             <Link className="btn ink" href="/">
               Return home
@@ -300,7 +308,7 @@ export default function CheckoutPage() {
                 <input
                   id="c-name"
                   required
-                  placeholder="Virat Kohli"
+                  placeholder="Enter your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
@@ -313,7 +321,7 @@ export default function CheckoutPage() {
                     id="c-email"
                     type="email"
                     required
-                    placeholder="virat@example.com"
+                    placeholder="Enter your email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
@@ -324,7 +332,7 @@ export default function CheckoutPage() {
                     id="c-phone"
                     type="tel"
                     required
-                    placeholder="+91 98765 43210"
+                    placeholder="Enter your phone number"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
@@ -358,7 +366,7 @@ export default function CheckoutPage() {
                 <input
                   id="c-street"
                   required
-                  placeholder="42 Willow Lane, Suite 3B"
+                  placeholder="House number, street, apartment"
                   value={street}
                   onChange={(e) => setStreet(e.target.value)}
                 />
@@ -370,7 +378,7 @@ export default function CheckoutPage() {
                   <input
                     id="c-city"
                     required
-                    placeholder="New Delhi"
+                    placeholder="City or town"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                   />
@@ -380,7 +388,7 @@ export default function CheckoutPage() {
                   <input
                     id="c-state"
                     required
-                    placeholder="Delhi"
+                    placeholder="State or province"
                     value={state}
                     onChange={(e) => setState(e.target.value)}
                   />
@@ -395,7 +403,7 @@ export default function CheckoutPage() {
                   <input
                     id="c-pin"
                     required
-                    placeholder={country === "IN" ? "110020" : "SW1A 1AA"}
+                    placeholder={country === "IN" ? "6-digit PIN code" : "Postal code"}
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
                   />
@@ -405,7 +413,7 @@ export default function CheckoutPage() {
                     <label htmlFor="c-gstin">GSTIN (Optional, for business tax invoice)</label>
                     <input
                       id="c-gstin"
-                      placeholder="07AABCK9876Q1Z9"
+                      placeholder="15-character GSTIN (Optional)"
                       value={gstin}
                       onChange={(e) => setGstin(e.target.value.toUpperCase())}
                     />
@@ -692,7 +700,7 @@ export default function CheckoutPage() {
           </dl>
 
           <p style={{ fontSize: "13px", color: "#9C9993", marginTop: "12px", lineHeight: 1.5 }}>
-            Orders dispatched from New Delhi workshop within 3 working days. Custom engraved bats take 10–14 days.
+            Orders are inspected and dispatched within 2–3 working days with tracked delivery.
           </p>
         </aside>
       </section>

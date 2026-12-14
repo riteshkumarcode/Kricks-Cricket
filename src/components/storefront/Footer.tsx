@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
   const handleNewsletter = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    showToast("You’re in. Watch your inbox for the next willow drop.");
+    showToast("You’re subscribed. Watch your inbox for upcoming Kricks Cricket drops.");
     setEmail("");
   };
 
@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
           {/* Newsletter Column */}
           <div>
             <h2>Join the Kricks club</h2>
-            <p>New bats, limited willow drops and knocking-in tips. One email a month.</p>
+            <p>New gear drops, Titanium &amp; Player Edition restocks, and squad offers.</p>
             <form className="f-news" onSubmit={handleNewsletter}>
               <label className="sr" htmlFor="fmail">
                 Email
@@ -48,16 +48,16 @@ export const Footer: React.FC = () => {
             <h3>Shop</h3>
             <ul>
               <li>
-                <Link href="/leather-bats">Leather bats</Link>
+                <Link href="/batting-pads">Batting Pads</Link>
               </li>
               <li>
-                <Link href="/tennis-bats">Tennis bats</Link>
+                <Link href="/batting-gloves">Batting Gloves</Link>
               </li>
               <li>
-                <Link href="/custom-bat">Customised bat</Link>
+                <Link href="/product/titanium-batting-pads">Titanium Pads</Link>
               </li>
               <li>
-                <Link href="/accessories">Accessories</Link>
+                <Link href="/product/game-changer-batting-gloves">Game Changer Gloves</Link>
               </li>
             </ul>
           </div>
@@ -70,13 +70,10 @@ export const Footer: React.FC = () => {
                 <Link href="/contact">Contact us</Link>
               </li>
               <li>
-                <Link href="/contact">Shipping &amp; returns</Link>
+                <Link href="/pages/shipping-returns">Shipping &amp; returns</Link>
               </li>
               <li>
-                <Link href="/#size">Bat size guide</Link>
-              </li>
-              <li>
-                <Link href="/product/pro-edition">Knocking-in guide</Link>
+                <Link href="/account">Track your order</Link>
               </li>
             </ul>
           </div>
@@ -86,16 +83,16 @@ export const Footer: React.FC = () => {
             <h3>Company</h3>
             <ul>
               <li>
-                <Link href="/#craft">How we make bats</Link>
+                <Link href="/#craft">How it&apos;s engineered</Link>
               </li>
               <li>
                 <Link href="/bulk-enquiry">Clubs &amp; bulk orders</Link>
               </li>
               <li>
-                <Link href="/contact">Privacy</Link>
+                <Link href="/pages/privacy">Privacy</Link>
               </li>
               <li>
-                <Link href="/contact">Terms</Link>
+                <Link href="/pages/terms">Terms</Link>
               </li>
             </ul>
           </div>
@@ -108,11 +105,10 @@ export const Footer: React.FC = () => {
 
         {/* Legal Strip */}
         <div className="f-legal">
-          <span>© 2026 Krickscricket. Cricket bats made by hand, shipped worldwide.</span>
+          <span>© 2026 Kricks Cricket. Match-grade cricket gear, shipped worldwide.</span>
           <span>Prices shown in {currency}</span>
         </div>
       </div>
     </footer>
   );
 };
-

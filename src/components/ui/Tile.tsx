@@ -15,6 +15,9 @@ export interface TileProduct {
   price: number; // In minor units (paise)
   compareAtPrice?: number | null;
   badge?: string | null;
+  image?: string | null;
+  images?: string[];
+  imageLabels?: string[];
   drawingType?: string | null;
   bladeColor?: string | null;
   gripColor?: string | null;
@@ -39,6 +42,7 @@ export const Tile: React.FC<TileProps> = ({
   onQuickAdd,
   className,
 }) => {
+  const primaryImage = product.image || product.images?.[0] || null;
   const isAcc = product.drawingType && product.drawingType !== "bat";
 
   const getGraphicSvg = () => {
@@ -51,7 +55,7 @@ export const Tile: React.FC<TileProps> = ({
     }
 
     const batOptions: BatOptions = {
-      label: `${product.name} cricket bat`,
+      label: `${product.name}`,
       blade: product.bladeColor || "#E3C78E",
       grip: product.gripColor || "#C3262C",
       sticker: product.stickerColor || "#0A0A0A",
@@ -65,14 +69,30 @@ export const Tile: React.FC<TileProps> = ({
 
   return (
     <article className={clsx("tile rv in", className)}>
-      <div className={clsx("pic", isAcc && "acc")}>
+      <div className={clsx("pic", primaryImage ? "has-photo" : isAcc && "acc")}>
         {product.badge && <span className="tag">{product.badge}</span>}
-        <Link
-          href={`/product/${product.slug}`}
-          aria-label={product.name}
-          style={{ display: "contents" }}
-          dangerouslySetInnerHTML={{ __html: getGraphicSvg() }}
-        />
+        {primaryImage ? (
+          <Link
+            href={`/product/${product.slug}`}
+            aria-label={product.name}
+            className="tile-photo-link"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={primaryImage}
+              alt={product.name}
+              loading="lazy"
+              className="tile-photo"
+            />
+          </Link>
+        ) : (
+          <Link
+            href={`/product/${product.slug}`}
+            aria-label={product.name}
+            style={{ display: "contents" }}
+            dangerouslySetInnerHTML={{ __html: getGraphicSvg() }}
+          />
+        )}
         {onQuickAdd && (
           <button
             type="button"
@@ -101,4 +121,3 @@ export const Tile: React.FC<TileProps> = ({
     </article>
   );
 };
-

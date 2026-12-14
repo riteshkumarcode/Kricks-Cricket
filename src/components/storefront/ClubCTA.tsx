@@ -5,15 +5,15 @@ export const ClubCTA: React.FC = () => {
   return (
     <section className="club" aria-labelledby="clubT">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/img/adelaide.jpg" alt="A cricket ground at dusk" loading="lazy" />
+      <img src="/img/site/club-banner.jpg" alt="Kricks Cricket Titanium protective gear" loading="lazy" />
       <div className="frame">
         <div className="txt">
           <h2 id="clubT" className="rv in">
-            Kit out your club
+            Kit out your squad
           </h2>
           <p className="rv in">
-            Bats in your club colours with your crest on the sticker, plus pads, gloves and bags
-            for the whole squad. Lower prices from ten bats.
+            Equip your club, academy, or corporate XI with matching Titanium and Player Edition
+            batting pads and gloves. Tiered squad pricing from ten sets.
           </p>
           <Link
             className="btn white rv in"
@@ -27,4 +27,3 @@ export const ClubCTA: React.FC = () => {
     </section>
   );
 };
-

@@ -5,23 +5,22 @@ export const PromiseStrip: React.FC = () => {
     <div className="frame">
       <div className="promise">
         <div className="rv in">
+          <b>Match-grade protection</b>
+          <span>7-bar cane pads &amp; Soft Fill gloves</span>
+        </div>
+        <div className="rv in">
+          <b>Authentic Kricks crest</b>
+          <span>Embossed crowned lion-K hardware</span>
+        </div>
+        <div className="rv in">
           <b>Shipped worldwide</b>
-          <span>Tracked delivery from India</span>
+          <span>Tracked delivery across India &amp; overseas</span>
         </div>
         <div className="rv in">
-          <b>Free engraving</b>
-          <span>Your name on every custom bat</span>
-        </div>
-        <div className="rv in">
-          <b>Knocking-in service</b>
-          <span>Ready for the nets on arrival</span>
-        </div>
-        <div className="rv in">
-          <b>Bulk pricing</b>
-          <span>Club and academy orders</span>
+          <b>Club &amp; academy kits</b>
+          <span>Squad pricing from 10+ sets</span>
         </div>
       </div>
     </div>
   );
 };
-

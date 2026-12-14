@@ -3593,4 +3593,232 @@ form.f .two {
   }
 }
 
+/* ==========================================================================
+   REAL STUDIO PRODUCT PHOTOGRAPHY — TILES, 5-IMAGE PDP GALLERY & LIGHTBOX
+   ========================================================================== */
+.tile .pic.has-photo,
+.mp-t .pic.has-photo {
+  padding: 0;
+  display: block;
+}
+.tile-photo-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease);
+}
+.tile:hover .tile-photo,
+.mp-t:hover .tile-photo {
+  transform: scale(1.05);
+}
+.pcard .th.th-photo {
+  padding: 0;
+  display: block;
+}
+.pcard .th.th-photo img,
+.cart-thumb-photo,
+.b-thumb-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.b-thumb-photo {
+  padding: 0 !important;
+  overflow: hidden;
+}
+.chk-th:has(.cart-thumb-photo),
+.line .th:has(.cart-thumb-photo) {
+  padding: 0;
+}
+
+/* PDP 5-Image Main Stage */
+.pdp-photo-stage {
+  aspect-ratio: 4/5 !important;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+  display: block !important;
+}
+.pdp-stage-trigger {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.pdp-main-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease);
+}
+.pdp-stage-trigger:hover .pdp-main-photo {
+  transform: scale(1.03);
+}
+.pdp-photo-counter {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  background: rgba(17, 17, 17, 0.85);
+  color: #FFFFFF;
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  padding: 5px 12px;
+}
+.pdp-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: rgba(17, 17, 17, 0.78);
+  color: #FFFFFF;
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s;
+}
+.pdp-nav-arrow:hover {
+  background: var(--accent);
+}
+.pdp-nav-arrow.prev {
+  left: 14px;
+}
+.pdp-nav-arrow.next {
+  right: 14px;
+}
+.pdp-zoom-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  background: rgba(17, 17, 17, 0.82);
+  color: #FFFFFF;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  padding: 6px 12px;
+  pointer-events: none;
+}
+
+/* 5-Image Thumbnail Strip */
+.thumbs.pdp-thumbs-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.thumbs.pdp-thumbs-5 .pdp-thumb-btn {
+  max-width: none;
+  aspect-ratio: 4/5;
+  padding: 0;
+  border: 2.5px solid transparent;
+  background: var(--surface);
+  overflow: hidden;
+  position: relative;
+  display: block;
+}
+.thumbs.pdp-thumbs-5 .pdp-thumb-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.thumbs.pdp-thumbs-5 .pdp-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s var(--ease);
+}
+.thumbs.pdp-thumbs-5 .pdp-thumb-btn:hover img {
+  transform: scale(1.06);
+}
+.thumbs.pdp-thumbs-5 .pdp-thumb-btn .thumb-lbl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(17, 17, 17, 0.85), rgba(17, 17, 17, 0));
+  color: #FFFFFF;
+  font-size: 12px;
+  padding: 12px 6px 4px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fullscreen Lightbox */
+.pdp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(17, 17, 17, 0.95);
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+}
+.pdp-lightbox img {
+  max-width: min(92vw, 900px);
+  max-height: 82vh;
+  object-fit: contain;
+  display: block;
+}
+.pdp-lightbox .lb-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 22px;
+  cursor: pointer;
+}
+.pdp-lightbox .lb-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(17, 17, 17, 0.7);
+  color: #FFFFFF;
+  font-size: 22px;
+  cursor: pointer;
+}
+.pdp-lightbox .lb-arrow:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.pdp-lightbox .lb-arrow.prev {
+  left: 20px;
+}
+.pdp-lightbox .lb-arrow.next {
+  right: 20px;
+}
+.pdp-lightbox .lb-cap {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #E6E3DE;
+  font-size: 15px;
+  background: rgba(17, 17, 17, 0.8);
+  padding: 8px 16px;
+}
+
+
 

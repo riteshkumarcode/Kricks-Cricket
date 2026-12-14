@@ -6,50 +6,54 @@ export const CraftSteps: React.FC = () => {
       <div className="grid">
         <div className="ph rv in">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/whites.jpg" alt="A batsman in whites playing a drive" loading="lazy" />
+          <img
+            src="/img/site/craft-workshop.jpg"
+            alt="Embossed gold Kricks Cricket crowned lion-K emblem"
+            loading="lazy"
+          />
         </div>
         <div className="tx">
           <h2 id="craftT" className="rv in">
-            Made by hand
+            Built for the crease
           </h2>
           <p className="rv in" style={{ color: "var(--muted)", maxWidth: "44ch" }}>
-            Every Kricks bat goes from a split cleft of willow to a knocked-in bat in five steps,
-            each done by hand.
+            Every Kricks pad and glove is engineered in five stages for impact protection,
+            breathability, and effortless movement at the crease.
           </p>
           <ol>
             <li className="rv in">
               <span className="n">01</span>
               <span>
-                <b>Cleft</b>
-                <span>Willow is split along the grain, never sawn across it.</span>
+                <b>Outer Shell</b>
+                <span>Wipe-clean match PU and supple leather cut for zero-drag articulation.</span>
               </span>
             </li>
             <li className="rv in">
               <span className="n">02</span>
               <span>
-                <b>Air-dried</b>
-                <span>Clefts dry slowly until the moisture is right for pressing.</span>
+                <b>Impact Core</b>
+                <span>7-bar cane rods, dual-density foam, and Soft Fill side-bar shields.</span>
               </span>
             </li>
             <li className="rv in">
               <span className="n">03</span>
               <span>
-                <b>Pressed</b>
-                <span>Rollers compress the face so it holds together under the ball.</span>
+                <b>Ergonomic Flex</b>
+                <span>3-strip knee rolls and 2-piece articulated thumbs that move with you.</span>
               </span>
             </li>
             <li className="rv in">
               <span className="n">04</span>
               <span>
-                <b>Shaped</b>
-                <span>Spine, edges and toe are shaped with draw-knife and spokeshave.</span>
+                <b>Air Flow Lining</b>
+                <span>Breathable mesh bolsters and toweling wristbands for long innings.</span>
               </span>
             </li>
             <li className="rv in">
               <span className="n">05</span>
               <span>
-                <b>Knocked in</b>
-                <span>Oiled and knocked in with a mallet, ready for the nets.</span>
+                <b>Gold Crest Finish</b>
+                <span>Embossed crowned lion-K badge and metallic gold wing panels.</span>
               </span>
             </li>
           </ol>
@@ -58,4 +62,3 @@ export const CraftSteps: React.FC = () => {
     </section>
   );
 };
-

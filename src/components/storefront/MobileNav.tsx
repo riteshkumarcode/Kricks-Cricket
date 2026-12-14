@@ -25,12 +25,10 @@ export const MobileNav: React.FC<MobileNavProps> = ({
 
   const navLinks = [
     { key: "home", href: "/", title: "Home" },
-    { key: "custom", href: "/custom-bat", title: "Customised Bat" },
-    { key: "leather", href: "/leather-bats", title: "Leather Bats", mega: "leather" },
-    { key: "tennis", href: "/tennis-bats", title: "Tennis Bats", mega: "tennis" },
-    { key: "acc", href: "/accessories", title: "Accessories", mega: "acc" },
-    { key: "contact", href: "/contact", title: "Contact Us" },
+    { key: "pads", href: "/batting-pads", title: "Batting Pads", mega: "pads" },
+    { key: "gloves", href: "/batting-gloves", title: "Batting Gloves", mega: "gloves" },
     { key: "bulk", href: "/bulk-enquiry", title: "Bulk Enquiry" },
+    { key: "contact", href: "/contact", title: "Contact Us" },
   ];
 
   const toggleSub = (key: string) => {
@@ -133,7 +131,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
               </option>
             ))}
           </select>
-          <span>Free engraving · Shipping worldwide</span>
+          <span>Match-grade cricket gear · Shipping worldwide</span>
         </div>
       </div>
     </nav>

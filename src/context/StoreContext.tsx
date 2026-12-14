@@ -10,6 +10,7 @@ export interface CartLineItem {
   opts?: string;
   price: number; // in INR minor units (paise)
   qty: number;
+  image?: string;
   bat?: {
     blade: string;
     grip: string;
@@ -57,34 +58,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (savedCart) {
         setCart(JSON.parse(savedCart));
       } else {
-        // Seed default cart items from static design if empty
-        const defaultSeeded = [
-          {
-            id: "pro-edition",
-            name: "Pro Edition",
-            opts: "Short Handle · 2lb 9oz · Knocked in",
-            price: 2579900,
-            qty: 1,
-            bat: {
-              blade: "#E8CE95",
-              grip: "#C3262C",
-              sticker: "#0A0A0A",
-              grains: 11,
-            },
-          },
-          {
-            id: "gloves",
-            name: "Batting Gloves",
-            opts: "Men's · Right-handed",
-            price: 229900,
-            qty: 1,
-            drawingType: "gloves",
-            color1: "#F3EEE3",
-            color2: "#C3262C",
-          },
-        ];
-        setCart(defaultSeeded);
-        localStorage.setItem("kricks-cart", JSON.stringify(defaultSeeded));
+        setCart([]);
       }
     } catch (e) {
       console.error("Storage error:", e);

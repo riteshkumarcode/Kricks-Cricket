@@ -5,36 +5,19 @@ import { PRODUCTS, CatalogProduct } from "@/lib/catalog";
 import { Tile } from "@/components/ui/Tile";
 import { useStore } from "@/context/StoreContext";
 
-const ORDERED_IDS = [
-  "pro-edition",
-  "street",
-  "gloves",
-  "players",
-  "tape-ball",
-  "club",
-  "kitbag",
-  "helmet",
-  "leather-balls",
-  "full-cane",
-  "pads",
-];
-
 export const BestsellersRail: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>("all");
   const railRef = useRef<HTMLDivElement>(null);
   const { currency, addToCart } = useStore();
 
   const tabs = [
-    { key: "all", label: "All" },
-    { key: "leather", label: "Leather bats" },
-    { key: "tennis", label: "Tennis bats" },
-    { key: "acc", label: "Accessories" },
+    { key: "all", label: "All Gear" },
+    { key: "pads", label: "Batting Pads" },
+    { key: "gloves", label: "Batting Gloves" },
   ];
 
-  const filteredProducts = ORDERED_IDS.map((id) =>
-    PRODUCTS.find((p) => p.id === id)
-  ).filter(
-    (p): p is CatalogProduct => !!p && (activeTab === "all" || p.cat === activeTab)
+  const filteredProducts = PRODUCTS.filter(
+    (p) => activeTab === "all" || p.cat === activeTab
   );
 
   const handleScroll = (dir: number) => {
@@ -48,9 +31,10 @@ export const BestsellersRail: React.FC = () => {
     addToCart({
       id: p.id,
       name: p.name,
-      opts: p.subTitle,
+      opts: "Men's · Right-handed",
       price: p.price,
       qty: 1,
+      image: p.image || p.images?.[0] || undefined,
       drawingType: p.drawingType || undefined,
       color1: p.color1 || undefined,
       color2: p.color2 || undefined,
@@ -62,7 +46,7 @@ export const BestsellersRail: React.FC = () => {
       <div className="head">
         <div style={{ display: "grid", gap: "18px" }}>
           <h2 id="bestT" className="rv in">
-            Bestsellers
+            The Collection
           </h2>
           <div className="tabs" role="group" aria-label="Show category">
             {tabs.map((tab) => (
@@ -105,4 +89,3 @@ export const BestsellersRail: React.FC = () => {
     </section>
   );
 };
-

@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("Choosing a bat");
+  const [subject, setSubject] = useState("Choosing pads or gloves");
   const [orderNumber, setOrderNumber] = useState("");
   const [message, setMessage] = useState("");
   const [hasError, setHasError] = useState(false);
@@ -33,23 +33,19 @@ export default function ContactPage() {
   const faqs = [
     {
       q: "Do you ship outside India?",
-      a: "Yes. We ship to the UK, Australia, New Zealand, the UAE, South Africa, the USA, Canada and more. Shipping and any import duties are shown at checkout before you pay.",
+      a: "Yes. We ship across India and internationally to the UK, Australia, New Zealand, the UAE, South Africa, the USA, Canada, and more. Shipping options are shown at checkout before you pay.",
     },
     {
       q: "How long does delivery take?",
-      a: "Stock bats leave us within 3 working days. Delivery takes 3–6 days in India and 7–12 days internationally. Custom bats take 10–14 days to make first.",
+      a: "Orders are inspected and dispatched within 2–3 working days. Delivery typically takes 3–5 working days in India and 5–9 working days internationally.",
     },
     {
-      q: "Can I return a bat?",
-      a: "Unused bats in their original condition can be returned within 14 days. Engraved custom bats can't be returned unless they arrive damaged.",
+      q: "Can I exchange pads or gloves if the size doesn't fit?",
+      a: "Unused gear in original condition can be exchanged or returned within 14 days of delivery. Write to us with your order number and we will arrange a smooth exchange.",
     },
     {
-      q: "Do I need to knock in my bat?",
-      a: "Every English willow bat needs knocking in before it faces a hard ball. Add our knocking-in service on the product page and we'll do it before shipping.",
-    },
-    {
-      q: "My bat has cracked. Can you help?",
-      a: "Small surface cracks on the face are normal and can be repaired. Send us photos and we'll tell you whether it's a repair or a warranty case.",
+      q: "Do you supply matching kits for clubs and academies?",
+      a: "Yes. We offer tiered squad pricing on 10+ sets of Titanium and Player Edition batting pads and batting gloves. Use our Bulk Enquiry page for a custom squad quote.",
     },
   ];
 
@@ -60,38 +56,38 @@ export default function ContactPage() {
           Contact us<span>.</span>
         </h1>
         <p className="lead">
-          Questions about sizes, weights, an order or a custom bat? Write to us and a bat-maker
-          will reply within one working day.
+          Questions about sizing, right- or left-handed orientation, an order, or squad kits? Write
+          to us directly and our team will reply promptly.
         </p>
 
-        {/* Stadium Photography Band */}
+        {/* Kricks Gear Banner */}
         <div className="band">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/stadium.jpg" alt="A cricket ground under floodlights" />
+          <img
+            src="/img/site/hero-2-player-edition.jpg"
+            alt="Kricks Cricket Player Edition batting pads"
+          />
         </div>
 
-        {/* Left Information Blocks */}
+        {/* Left Information Blocks (No dummy phone/address) */}
         <div className="side">
           <div className="blk rv in">
-            <h2>Email</h2>
+            <h2>Direct Support</h2>
             <p>
-              <a href="mailto:hello@krickscricket.com">hello@krickscricket.com</a>
+              Use the form opposite for sizing advice, order tracking, exchanges, or product
+              questions. Every message goes straight to our team.
             </p>
           </div>
           <div className="blk rv in">
-            <h2>WhatsApp</h2>
+            <h2>Response Time</h2>
+            <p>We reply to all enquiries within one working day, Monday to Saturday.</p>
+          </div>
+          <div className="blk rv in">
+            <h2>Clubs &amp; Academies</h2>
             <p>
-              Message us for help choosing a bat. Send a photo of your old bat and we&apos;ll match the
-              weight and pick-up.
+              Ordering 10 or more pairs of pads or gloves?{" "}
+              <Link href="/bulk-enquiry">Request a squad quote →</Link>
             </p>
-          </div>
-          <div className="blk rv in">
-            <h2>Hours</h2>
-            <p>Monday to Saturday, 10:00 to 19:00 India time (GMT+5:30)</p>
-          </div>
-          <div className="blk rv in">
-            <h2>Workshop</h2>
-            <p>New Delhi, India. Visits by appointment.</p>
           </div>
         </div>
 
@@ -100,11 +96,11 @@ export default function ContactPage() {
           <div className="thanks" role="status">
             <h2>Thanks, {firstName}</h2>
             <p style={{ fontSize: "19px" }}>
-              Your message is with us. We&apos;ll reply to {email} within one working day.
+              Your message has been received. We&apos;ll reply to {email} within one working day.
             </p>
             <Link
               className="btn navy"
-              href="/leather-bats"
+              href="/batting-pads"
               style={{ justifySelf: "start" }}
             >
               Keep browsing <span className="ar">→</span>
@@ -119,6 +115,7 @@ export default function ContactPage() {
                   id="n"
                   required
                   autoComplete="name"
+                  placeholder="Enter your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
@@ -130,6 +127,7 @@ export default function ContactPage() {
                   type="email"
                   required
                   autoComplete="email"
+                  placeholder="Enter your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -143,10 +141,10 @@ export default function ContactPage() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
               >
-                <option>Choosing a bat</option>
-                <option>A custom bat</option>
+                <option>Choosing pads or gloves</option>
                 <option>An order I&apos;ve placed</option>
-                <option>Returns and repairs</option>
+                <option>Size exchange or return</option>
+                <option>Club &amp; bulk squad order</option>
                 <option>Something else</option>
               </select>
             </div>
@@ -156,6 +154,7 @@ export default function ContactPage() {
               <input
                 id="o"
                 autoComplete="off"
+                placeholder="Optional"
                 value={orderNumber}
                 onChange={(e) => setOrderNumber(e.target.value)}
               />
@@ -166,6 +165,7 @@ export default function ContactPage() {
               <textarea
                 id="m"
                 required
+                placeholder="Tell us how we can help..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />

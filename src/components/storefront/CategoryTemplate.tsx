@@ -21,7 +21,7 @@ export interface CategoryTemplateProps {
   heroImage: string;
   products: CatalogProduct[];
   filterOptions: FilterOption[];
-  filterType: "grade" | "wood" | "group";
+  filterType: "grade" | "wood" | "group" | "series";
   guideTitle: string;
   guideItems: GuideItem[];
 }
@@ -60,6 +60,7 @@ export const CategoryTemplate: React.FC<CategoryTemplateProps> = ({
       return woodType === activeFilter;
     }
     if (filterType === "group") return ACCESSORY_GROUPS[p.id] === activeFilter;
+    if (filterType === "series") return p.slug.includes(activeFilter);
     return true;
   });
 
@@ -74,9 +75,10 @@ export const CategoryTemplate: React.FC<CategoryTemplateProps> = ({
     addToCart({
       id: p.id,
       name: p.name,
-      opts: p.subTitle,
+      opts: "Men's · Right-handed",
       price: p.price,
       qty: 1,
+      image: p.image || p.images?.[0] || undefined,
       drawingType: p.drawingType || undefined,
       color1: p.color1 || undefined,
       color2: p.color2 || undefined,

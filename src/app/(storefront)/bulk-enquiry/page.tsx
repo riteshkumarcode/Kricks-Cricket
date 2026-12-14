@@ -8,11 +8,9 @@ import { useStore } from "@/context/StoreContext";
 export default function BulkEnquiryPage() {
   const { formatPrice } = useStore();
 
-  const batProducts = PRODUCTS.filter((p) => p.cat !== "acc");
-  const [selectedBatId, setSelectedBatId] = useState("club");
+  const [selectedProductId, setSelectedProductId] = useState(PRODUCTS[0]?.id || "titanium-batting-pads");
   const [quantity, setQuantity] = useState(20);
 
-  // Form states
   const [clubName, setClubName] = useState("");
   const [country, setCountry] = useState("");
   const [contactName, setContactName] = useState("");
@@ -22,10 +20,9 @@ export default function BulkEnquiryPage() {
   const [hasError, setHasError] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Order Estimator Calculation
-  const selectedBat = PRODUCTS.find((p) => p.id === selectedBatId) || batProducts[0];
+  const selectedProduct = PRODUCTS.find((p) => p.id === selectedProductId) || PRODUCTS[0];
   const discountRate = quantity >= 50 ? 0.15 : quantity >= 25 ? 0.12 : 0.08;
-  const discountedUnit = Math.round(selectedBat.price * (1 - discountRate));
+  const discountedUnit = Math.round(selectedProduct.price * (1 - discountRate));
   const estimatedTotal = discountedUnit * quantity;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -51,14 +48,14 @@ export default function BulkEnquiryPage() {
         Bulk enquiry<span>.</span>
       </h1>
       <p className="lead">
-        Bats, pads, gloves and bags for clubs, academies, schools and corporate teams, with your
-        crest and colours on the stickers.
+        Titanium and Player Edition batting pads and Game Changer batting gloves for clubs,
+        academies, schools, and corporate teams.
       </p>
 
-      {/* Stadium Banner */}
+      {/* Kricks Gear Banner */}
       <div className="band">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/adelaide.jpg" alt="A cricket ground at dusk" />
+        <img src="/img/site/club-banner.jpg" alt="Kricks Cricket Titanium protective gear" />
       </div>
 
       {/* Left Column: Estimator & Squad Tiers */}
@@ -66,14 +63,14 @@ export default function BulkEnquiryPage() {
         <div className="est rv in" aria-live="polite">
           <h2>Estimate your order</h2>
           <label htmlFor="bm" className="sr">
-            Bat
+            Product
           </label>
           <select
             id="bm"
-            value={selectedBatId}
-            onChange={(e) => setSelectedBatId(e.target.value)}
+            value={selectedProductId}
+            onChange={(e) => setSelectedProductId(e.target.value)}
           >
-            {batProducts.map((p) => (
+            {PRODUCTS.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name} · {p.subTitle}
               </option>
@@ -81,7 +78,7 @@ export default function BulkEnquiryPage() {
           </select>
 
           <label htmlFor="bq" style={{ fontSize: "17px" }}>
-            Number of bats: <b id="bqv">{quantity}</b>
+            Quantity (pairs): <b id="bqv">{quantity}</b>
           </label>
           <input
             type="range"
@@ -97,8 +94,8 @@ export default function BulkEnquiryPage() {
           </span>
 
           <p style={{ fontSize: "17px" }} id="bnote">
-            {Math.round(discountRate * 100)}% off: <span>{formatPrice(discountedUnit)}</span> a bat
-            instead of <span>{formatPrice(selectedBat.price)}</span>. Crest stickers included.
+            {Math.round(discountRate * 100)}% off: <span>{formatPrice(discountedUnit)}</span> per
+            pair instead of <span>{formatPrice(selectedProduct.price)}</span>.
           </p>
         </div>
 
@@ -106,8 +103,8 @@ export default function BulkEnquiryPage() {
           <caption className="sr">Squad pricing</caption>
           <thead>
             <tr>
-              <th scope="col">Bats</th>
-              <th scope="col">Saving per bat</th>
+              <th scope="col">Pairs</th>
+              <th scope="col">Squad saving</th>
             </tr>
           </thead>
           <tbody>
@@ -132,8 +129,8 @@ export default function BulkEnquiryPage() {
         <div className="thanks" role="status">
           <h2>Thanks, {clubName}</h2>
           <p style={{ fontSize: "19px" }}>
-            We&apos;ve got your enquiry for about {quantity} bats. We&apos;ll send a quote and
-            sticker proofs to {email} within two working days.
+            We&apos;ve received your enquiry for {quantity} pairs. We&apos;ll send a detailed squad
+            quote to {email} within two working days.
           </p>
           <Link className="btn navy" href="/" style={{ justifySelf: "start" }}>
             Back to the shop <span className="ar">→</span>
@@ -148,6 +145,7 @@ export default function BulkEnquiryPage() {
                 id="club"
                 required
                 autoComplete="organization"
+                placeholder="Enter club or academy name"
                 value={clubName}
                 onChange={(e) => setClubName(e.target.value)}
               />
@@ -158,6 +156,7 @@ export default function BulkEnquiryPage() {
                 id="ctry"
                 required
                 autoComplete="country-name"
+                placeholder="Enter country"
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
               />
@@ -171,6 +170,7 @@ export default function BulkEnquiryPage() {
                 id="n"
                 required
                 autoComplete="name"
+                placeholder="Enter your name"
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
               />
@@ -182,6 +182,7 @@ export default function BulkEnquiryPage() {
                 type="email"
                 required
                 autoComplete="email"
+                placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -205,41 +206,23 @@ export default function BulkEnquiryPage() {
                 marginBottom: "10px",
               }}
             >
-              What do you need?
+              Which Kricks products do you need?
             </legend>
             <div className="checks">
               <label>
-                <input type="checkbox" defaultChecked /> Leather bats
+                <input type="checkbox" defaultChecked /> Titanium Batting Pads
               </label>
               <label>
-                <input type="checkbox" /> Tennis bats
+                <input type="checkbox" /> Player Edition Batting Pads
               </label>
               <label>
-                <input type="checkbox" /> Pads
+                <input type="checkbox" /> Game Changer Batting Gloves
               </label>
               <label>
-                <input type="checkbox" /> Gloves
-              </label>
-              <label>
-                <input type="checkbox" /> Helmets
-              </label>
-              <label>
-                <input type="checkbox" /> Kit bags
-              </label>
-              <label>
-                <input type="checkbox" /> Match balls
+                <input type="checkbox" /> Titanium Batting Gloves
               </label>
             </div>
           </fieldset>
-
-          <div className="field">
-            <label htmlFor="logo">Your crest or logo (PNG, SVG or PDF)</label>
-            <input
-              id="logo"
-              type="file"
-              accept=".png,.svg,.pdf,.jpg,.jpeg"
-            />
-          </div>
 
           <div className="field">
             <label htmlFor="d">Needed by</label>
@@ -252,10 +235,10 @@ export default function BulkEnquiryPage() {
           </div>
 
           <div className="field">
-            <label htmlFor="m">Anything else we should know</label>
+            <label htmlFor="m">Sizes, right/left split &amp; delivery details</label>
             <textarea
               id="m"
-              placeholder="Sizes, colours, age groups, delivery address…"
+              placeholder="Share Men's/Youth size split, right/left-handed count, and delivery location…"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
             />

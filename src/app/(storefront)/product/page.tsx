@@ -11,7 +11,7 @@ export default function ProductIndexPage() {
     if (hash) {
       router.replace(`/product/${hash}`);
     } else {
-      router.replace("/product/pro-edition");
+      router.replace("/product/titanium-batting-pads");
     }
   }, [router]);
 

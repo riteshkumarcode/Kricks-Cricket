@@ -14,25 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/leather-bats`,
+      url: `${baseUrl}/batting-pads`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/tennis-bats`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/accessories`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/custom-bat`,
+      url: `${baseUrl}/batting-gloves`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,

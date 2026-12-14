@@ -119,12 +119,24 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       {/* Brand Header */}
       <div className="h-18 flex items-center justify-between px-5 border-b border-[#222222] min-h-[72px]">
         {!isCollapsed ? (
-          <Link href="/admin" className="font-display text-3xl tracking-wider flex items-center gap-2">
-            <span className="w-4 h-4 rounded-full bg-accent inline-block" />
-            KRICKS <span className="text-xs text-accent uppercase font-sans font-medium px-1.5 py-0.5 bg-accent/20">ADMIN</span>
+          <Link href="/admin" className="font-display text-2xl tracking-wider flex items-center gap-2.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/logo/kricks-logo-light.svg"
+              alt="Kricks Cricket"
+              className="h-10 w-auto block"
+            />
+            <span className="text-xs text-accent uppercase font-sans font-medium px-1.5 py-0.5 bg-accent/20">ADMIN</span>
           </Link>
         ) : (
-          <span className="w-5 h-5 rounded-full bg-accent mx-auto" />
+          <Link href="/admin" className="mx-auto">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/logo/kricks-logo-light.svg"
+              alt="Kricks Cricket"
+              className="h-9 w-auto block"
+            />
+          </Link>
         )}
         <button
           type="button"

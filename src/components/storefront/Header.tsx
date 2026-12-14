@@ -116,18 +116,13 @@ export const Header: React.FC = () => {
         {/* Main Header Bar */}
         <div className="frame bar-in">
           {/* Logo */}
-          <Link href="/" className="word" aria-label="Krickscricket home">
-            <svg viewBox="0 0 100 100" aria-hidden="true" className="w-[26px] h-[26px]">
-              <circle cx="50" cy="50" r="46" fill="#C8501A" />
-              <path
-                d="M30 7c-8.5 27-8.5 59 0 86M38 5c-8.5 28-8.5 62 0 90"
-                stroke="#FFFFFF"
-                strokeWidth="4"
-                strokeDasharray="6 6"
-                fill="none"
-              />
-            </svg>
-            Kricks
+          <Link href="/" className="word" aria-label="Kricks Cricket home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/logo/kricks-logo-dark.svg"
+              alt="Kricks Cricket"
+              style={{ height: "54px", width: "auto", display: "block" }}
+            />
           </Link>
 
           {/* Desktop Navigation */}

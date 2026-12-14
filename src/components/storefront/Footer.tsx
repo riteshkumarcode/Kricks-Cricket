@@ -23,6 +23,12 @@ export const Footer: React.FC = () => {
         <div className="f-top">
           {/* Newsletter Column */}
           <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/logo/kricks-logo-gold.svg"
+              alt="Kricks Cricket"
+              style={{ height: "72px", width: "auto", display: "block", marginBottom: "20px" }}
+            />
             <h2>Join the Kricks club</h2>
             <p>New gear drops, Titanium &amp; Player Edition restocks, and squad offers.</p>
             <form className="f-news" onSubmit={handleNewsletter}>

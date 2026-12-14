@@ -42,7 +42,12 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-[#111111] text-white flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-white text-ink p-8 md:p-10 shadow-floating">
         <div className="text-center mb-8">
-          <div className="w-6 h-6 rounded-full bg-accent mx-auto mb-3" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/img/logo/kricks-logo-dark.svg"
+            alt="Kricks Cricket"
+            className="h-16 w-auto mx-auto mb-3 block"
+          />
           <h1 className="font-display text-4xl tracking-wider uppercase text-ink">
             Kricks Staff Portal
           </h1>
